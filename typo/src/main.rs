@@ -1,26 +1,24 @@
+use crate::{config::Config, state::State, text::get_text, ui::run_ui};
 use color_eyre::eyre::Result;
-use crossterm::event::{self, Event};
-use ratatui::DefaultTerminal;
-
+mod config;
+mod state;
+mod text;
+mod ui;
 fn main() -> Result<()> {
-    //Config will have the basic elements of each typing session
-    let conifg = Config::new();
     //Install for better error messages
     color_eyre::install()?;
+    //Config will have the basic elements of each typing session
+    let config = Config::new();
 
-    let terminal = ratatui::init();
-    let result = run(terminal);
-    ratatui::restore();
-    result
-}
-fn run(mut terminal: DefaultTerminal) -> Result<()> {
     loop {
-        //Handles key presses
-        if let Event::Key(key) = event::read()? {
-            match key.code {
-                event::KeyCode::Esc => return Ok(()),
-                _ => {}
-            }
+        //get text
+        let text = get_text(&config)?;
+        let state = State::new(text);
+
+        let should_loop = run_ui(state, &config)?;
+        if !should_loop {
+            break;
         }
     }
+    Ok(())
 }
