@@ -1,5 +1,5 @@
 use color_eyre::eyre::Result;
-// use rand::RngExt;
+use rand::RngExt;
 use std::io;
 fn main() -> Result<()> {
     //Initialization
@@ -10,10 +10,10 @@ fn main() -> Result<()> {
 }
 
 fn number_guess() {
-    //In case I want to reuse random number generator
-    // let mut random = rand::rng();
+    //Creates a random number every time
+    let mut random = rand::rng();
     //Positive number
-    let target: u32 = rand::random_range(1..=10);
+    let target: u32 = random.random_range(1..=10);
     let converted_target: String = target.to_string();
     println!("Number Guess!");
     loop {
