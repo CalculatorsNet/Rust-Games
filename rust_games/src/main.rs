@@ -1,9 +1,20 @@
 use color_eyre::eyre::Result;
-
+// use rand::RngExt;
+use std::io;
 fn main() -> Result<()> {
+    //Initialization
     color_eyre::install()?;
-    println!("Hello, world!");
+    //Games calls (number guess for now)
+    number_guess();
     Ok(())
 }
 
-fn rock_paper_scissors() {}
+fn number_guess() {
+    //In case I want to reuse random number generator
+    // let mut random = rand::rng();
+    //Positive number
+    let target: u32 = rand::random_range(1..=10);
+    println!("Number Guess!");
+    println!("Pick a number from 1 to 10");
+    let mut guess = String::new();
+}
