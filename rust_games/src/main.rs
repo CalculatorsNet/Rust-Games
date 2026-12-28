@@ -14,7 +14,6 @@ fn number_guess() {
     let mut random = rand::rng();
     //Positive number
     let target: u32 = random.random_range(1..=10);
-    let converted_target: String = target.to_string();
     println!("Number Guess!");
     loop {
         println!("Pick a number from 1 to 10");
@@ -22,13 +21,15 @@ fn number_guess() {
         //reads the actual stirng that was written and assigns it to guess
         io::stdin().read_line(&mut guess).unwrap();
         //removes the enter
-        let guess = guess.trim();
+        let converted_guess: u32 = guess.trim().parse().unwrap();
         //check
-        if converted_target == guess {
+        if target == converted_guess {
             println!("Great job you got it!");
             break;
-        } else {
-            println!("Try again.");
+        } else if target > converted_guess {
+            println!("Higher");
+        } else if target < converted_guess {
+            println!("Lower");
         }
     }
 }
