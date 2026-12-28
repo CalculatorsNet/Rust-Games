@@ -14,7 +14,16 @@ fn number_guess() {
     // let mut random = rand::rng();
     //Positive number
     let target: u32 = rand::random_range(1..=10);
+    let converted_target: String = target.to_string();
     println!("Number Guess!");
     println!("Pick a number from 1 to 10");
     let mut guess = String::new();
+    loop {
+        if converted_target == guess {
+            println!("Great job you got it!");
+            break;
+        } else {
+            println!("Try again.");
+        }
+    }
 }
