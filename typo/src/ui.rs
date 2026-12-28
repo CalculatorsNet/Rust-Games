@@ -22,13 +22,16 @@ pub fn run_ui(state: State, config: &Config) -> Result<bool> {
     loop {
         terminal.draw(|frame| app.draw(frame))?;
 
+        //Check if it should leave
         if app.should_quit {
             break;
         }
 
         //Check key presses every 100 ms
         if event::pull(Duration::from_millis(100))? {
-            if let event::Key(key_code) = event::reasd()? {}
+            if let event::Key(key_code) = event::reasd()? {
+                app.handle_key_press(key_code.code, key_code.modifiers);
+            }
         }
     }
     ratatui::restore();

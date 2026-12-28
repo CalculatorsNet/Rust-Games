@@ -1,5 +1,6 @@
 use crate::{config::Config, state::State, text::get_text, ui::run_ui};
 use color_eyre::eyre::Result;
+mod app;
 mod config;
 mod state;
 mod text;
