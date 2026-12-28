@@ -1,4 +1,4 @@
-use std::io::stdout;
+use std::{io::stdout, time::Duration};
 
 use crate::{
     config::Config,
@@ -6,7 +6,7 @@ use crate::{
 };
 use color_eyre::Result;
 use crossterm::{
-    event::{DisableMouseCapture, EnableMouseCapture},
+    event::{self, DisableMouseCapture, EnableMouseCapture},
     execute,
 };
 //In charge of ui and running tests
@@ -17,6 +17,20 @@ pub fn run_ui(state: State, config: &Config) -> Result<bool> {
     execute!(stdout(), EnableMouseCapture)?;
 
     let app = App::new(state, config);
+
+    //Every frame it will draw the elements
+    loop {
+        terminal.draw(|frame| app.draw(frame))?;
+
+        if app.should_quit {
+            break;
+        }
+
+        //Check key presses every 100 ms
+        if event::pull(Duration::from_millis(100))? {
+            if let event::Key(key_code) = event::reasd()? {}
+        }
+    }
     ratatui::restore();
     //Stop mouse capture
     execute!(stdout(), DisableMouseCapture);
