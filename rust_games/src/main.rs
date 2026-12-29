@@ -1,4 +1,4 @@
-use color_eyre::{eyre::Result, owo_colors::colors::xterm::UserBlack};
+// use color_eyre::eyre::Result;
 use rand::RngExt;
 use std::{io, vec};
 fn main() {
@@ -91,6 +91,8 @@ fn rock_paper_scissors() {
             } else if random_action == "rock" {
                 println!("You lose :( Try again");
             }
+        } else {
+            println!("Please Enter a valid move");
         }
     }
 }
