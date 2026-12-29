@@ -1,1 +1,1 @@
-# Typo
+# Rust Games
