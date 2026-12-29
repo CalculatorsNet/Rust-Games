@@ -1,11 +1,12 @@
-use color_eyre::eyre::Result;
+use color_eyre::{eyre::Result, owo_colors::colors::xterm::UserBlack};
 use rand::RngExt;
-use std::io;
+use std::{io, vec};
 fn main() -> Result<()> {
     //Initialization
     color_eyre::install()?;
     //Games calls (number guess for now)
-    number_guess();
+    //number_guess();
+    rock_paper_scissors();
     Ok(())
 }
 
@@ -34,4 +35,46 @@ fn number_guess() {
     }
 }
 
-fn
+//Note to self: Use match and enum later
+fn rock_paper_scissors() {
+    println!("Rock Paper Scissors");
+    // choose a random action
+    let actions = vec!["rock", "paper", "scissor"];
+    //Initialize random number generator
+    let mut random = rand::rng();
+    //Choose a random action
+    let random_action = actions[random.random_range(0..=2)];
+
+    //prompt user for action
+    println!("rock...paper...scissor...SHOOT!");
+    let mut user_action: String = String::new();
+    io::stdin().read_line(&mut user_action).unwrap();
+    let converted_user_action = user_action.trim();
+
+    //Rules
+    //ROCK section:  rock > scissors; rock < paper; rock = rock
+    // PAPER section: paper > rock; paper < scissor; paper = paper
+    // SCISSOR section: scissor > paper; scissor < rock; scissor = scissor
+    if converted_user_action == random_action {
+        println!("Tie!");
+    } else if converted_user_action == "rock" {
+        if random_action == "scissor" {
+            println!("You Win!");
+            //break;
+        } else if random_action == "paper" {
+            println!("You lose :(");
+        }
+    } else if converted_user_action == "paper" {
+        if random_action == "scissor" {
+            println!("You Lose :(");
+        } else if random_action == "rock" {
+            println!("You win!");
+        }
+    } else if converted_user_action == "scissor" {
+        if random_action == "paper" {
+            println!("You Win!");
+        } else if random_action == "rock" {
+            println!("You lose :(");
+        }
+    }
+}
