@@ -1,13 +1,25 @@
 use color_eyre::{eyre::Result, owo_colors::colors::xterm::UserBlack};
 use rand::RngExt;
 use std::{io, vec};
-fn main() -> Result<()> {
+fn main() {
     //Initialization
-    color_eyre::install()?;
-    //Games calls (number guess for now)
-    //number_guess();
-    rock_paper_scissors();
-    Ok(())
+    // color_eyre::install()?;
+    loop {
+        //prompt user for game
+        println!("Games:\n1)Guess the Number\n2)Rock, Paper, Scissor");
+        let mut response: String = String::new();
+        io::stdin().read_line(&mut response).unwrap();
+        let converted_reponse = response.trim();
+        if converted_reponse == "1" {
+            number_guess();
+            break;
+        } else if converted_reponse == "2" {
+            rock_paper_scissors();
+            break;
+        } else {
+            println!("Please enter a valid option (Ex. 1)");
+        }
+    }
 }
 
 fn number_guess() {
@@ -83,5 +95,5 @@ fn rock_paper_scissors() {
     }
 }
 
-//Outputs what user entered and what bot entered
+// takes in the user and bot actions and outputs them as print statement
 fn rps_scoreboard() {}
