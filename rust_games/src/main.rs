@@ -137,6 +137,7 @@ fn hangman() {
     println!("Real word: {}", hang_word);
     println!(
         "Hangman format: {}",
+        //Loops through all, converts into string, turns them into vectors then a string
         converted
             .iter()
             .map(|c| c.to_string())
