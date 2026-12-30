@@ -146,17 +146,32 @@ fn hangman() {
             .collect::<Vec<_>>()
             .join(" ")
     );
-    println!("Make a letter guess");
-    let mut input = String::new();
-    io::stdin().read_line(&mut input).unwrap();
-    //remove space and get first character
-    let char_guess: Option<char> = input.trim().chars().next();
-    //store fully guessed word (initially all spaces) as a vector
-    let mut full_guess: Vec<char> = converted.clone();
-    //Convert char_guess to a normal char and update value of full_guess with new characters from guess
-    let guess: char = char_guess.unwrap_or(' ');
-    full_guess = hangman_search(&word_chars, &mut full_guess, guess);
-    done = hang_over(&word_chars, &mut full_guess);
+    let mut done = false;
+    loop {
+        println!("Make a letter guess");
+        let mut input = String::new();
+        io::stdin().read_line(&mut input).unwrap();
+        //remove space and get first character
+        let char_guess: Option<char> = input.trim().chars().next();
+        //store fully guessed word (initially all spaces) as a vector
+        let mut full_guess: Vec<char> = converted.clone();
+        //Convert char_guess to a normal char and update value of full_guess with new characters from guess
+        let guess: char = char_guess.unwrap_or(' ');
+        full_guess = hangman_search(&word_chars, &mut full_guess, guess);
+        done = hang_over(&word_chars, &mut full_guess);
+        //print what has been guessed
+        println!(
+            "Current: {}",
+            full_guess
+                .iter()
+                .map(|c| c.to_string())
+                .collect::<Vec<_>>()
+                .join(" ")
+        );
+        if done {
+            break;
+        };
+    }
 }
 
 //only does single words right now so no need to worry about spaces
