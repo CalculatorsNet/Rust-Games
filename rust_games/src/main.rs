@@ -152,9 +152,10 @@ fn hangman() {
     //remove space and get first character
     let char_guess: Option<char> = input.trim().chars().next();
     //store fully guessed word (initially all spaces) as a vector
-    let mut full_guess = converted.iter().map(|c| c.to_string()).collect::<Vec<_>>();
-    // take letter as input; if letter is in the word find what index it is and change character at that index to that letter
-    // check to make sure printed contents of array are the same as the word
+    let mut full_guess: Vec<char> = converted.clone();
+    //Convert char_guess to a normal char and update value of full_guess with new characters from guess
+    let guess: char = char_guess.unwrap_or(' ');
+    full_guess = hangman_search(&word_chars, &mut full_guess, guess);
 }
 
 //only does single words right now so no need to worry about spaces
