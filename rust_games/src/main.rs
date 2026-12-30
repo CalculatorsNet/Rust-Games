@@ -69,27 +69,39 @@ fn rock_paper_scissors() {
         // PAPER section: paper > rock; paper < scissor; paper = paper
         // SCISSOR section: scissor > paper; scissor < rock; scissor = scissor
         if converted_user_action == random_action {
-            println!("Tie!");
+            rps_scoreboard(converted_user_action, random_action, "Tie");
         } else if converted_user_action == "rock" {
             if random_action == "scissor" {
-                println!("You Win!");
+                rps_scoreboard(converted_user_action, random_action, "You Win!");
                 break;
             } else if random_action == "paper" {
-                println!("You lose :( Try again");
+                rps_scoreboard(
+                    converted_user_action,
+                    random_action,
+                    "You Lose :( Try again",
+                );
             }
         } else if converted_user_action == "paper" {
             if random_action == "scissor" {
-                println!("You Lose :( Try again");
+                rps_scoreboard(
+                    converted_user_action,
+                    random_action,
+                    "You Lose :( Try again",
+                );
             } else if random_action == "rock" {
-                println!("You win!");
+                rps_scoreboard(converted_user_action, random_action, "You Win!");
                 break;
             }
         } else if converted_user_action == "scissor" {
             if random_action == "paper" {
-                println!("You Win!");
+                rps_scoreboard(converted_user_action, random_action, "You Win!");
                 break;
             } else if random_action == "rock" {
-                println!("You lose :( Try again");
+                rps_scoreboard(
+                    converted_user_action,
+                    random_action,
+                    "You Lose :( Try again",
+                );
             }
         } else {
             println!("Please Enter a valid move");
@@ -97,5 +109,11 @@ fn rock_paper_scissors() {
     }
 }
 
-// takes in the user and bot actions and outputs them as print statement
-fn rps_scoreboard() {}
+// takes in the user and bot actions + outocme and cleanlyu formats them as print statement
+fn rps_scoreboard(user_score: &str, bot_score: &str, outcome: &str) {
+    println!("`  `   `   `   `   `   `   `   `   `");
+    println!("`  You: {}                      `", user_score);
+    println!("`  Bot: {}                       `", bot_score);
+    println!("`  Outcome: {}             `", outcome);
+    println!("`  `   `   `   `   `   `   `   `   `");
+}
