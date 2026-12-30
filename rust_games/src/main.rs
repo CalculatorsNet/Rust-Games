@@ -132,6 +132,8 @@ fn hangman() {
     let mut random = rand::rng();
     // Choose random word
     let hang_word = words[random.random_range(0..=words.len() - 1)];
+    //convert hang word into a vector of strings
+    let word_chars: Vec<char> = hang_word.chars().collect();
     //convert the string to the correct length of underscores, store it as an array and print the contents of array
     let converted = hangman_convert(hang_word);
     println!("Real word: {}", hang_word);
@@ -149,12 +151,8 @@ fn hangman() {
     io::stdin().read_line(&mut input).unwrap();
     //remove space and get first character
     let char_guess: Option<char> = input.trim().chars().next();
-    //store fully guessed word (initially all spaces)
-    let mut full_guess = converted
-        .iter()
-        .map(|c| c.to_string())
-        .collect::<Vec<_>>()
-        .join(" ");
+    //store fully guessed word (initially all spaces) as a vector
+    let mut full_guess = converted.iter().map(|c| c.to_string()).collect::<Vec<_>>();
     // take letter as input; if letter is in the word find what index it is and change character at that index to that letter
     // check to make sure printed contents of array are the same as the word
 }
@@ -171,6 +169,13 @@ fn hangman_convert(word: &str) -> Vec<char> {
 }
 
 //Searches the word for the guess word and checks if the current guess has the characters
-fn hangman_search(word: &str, full_guess: &str, guess: &char) {
+fn hangman_search(word_chars: &[char], full_guess: &mut [char], guess: char) {
+    let mut found: bool = false;
     //for loop must incriment by 2 for the full guess because it includes spaces
+    // for loop searches through word to see if it has the character guess
+    for i in 0..word_chars.len() {
+        if word_chars[i] == guess {
+            let found = true;
+        }
+    }
 }
