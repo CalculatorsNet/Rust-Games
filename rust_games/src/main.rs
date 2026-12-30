@@ -111,9 +111,12 @@ fn rock_paper_scissors() {
 
 // takes in the user and bot actions + outocme and cleanlyu formats them as print statement
 fn rps_scoreboard(user_score: &str, bot_score: &str, outcome: &str) {
+    //Built in function to handle spacing; calculated with inner width - prefix length
     println!("`  `   `   `   `   `   `   `   `   `");
-    println!("`  You: {}                      `", user_score);
-    println!("`  Bot: {}                       `", bot_score);
-    println!("`  Outcome: {}             `", outcome);
+    println!("`  You: {:<19}                      `", user_score);
+    println!("`  Bot: {:<19}                       `", bot_score);
+    println!("`  Outcome: {:<15}             `", outcome);
     println!("`  `   `   `   `   `   `   `   `   `");
+    //line break to stop clutter
+    println!("\n");
 }
