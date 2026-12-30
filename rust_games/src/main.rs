@@ -171,6 +171,7 @@ fn hangman() {
             break;
         } else if wrong > total_chances {
             println!("You Lost! Guess better next time");
+            break;
         }
     }
 }
