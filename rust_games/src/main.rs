@@ -146,6 +146,7 @@ fn hangman() {
             .collect::<Vec<_>>()
             .join(" ")
     );
+    let mut full_guess: Vec<char> = converted.clone();
     let mut done = false;
     loop {
         println!("Make a letter guess");
@@ -154,7 +155,6 @@ fn hangman() {
         //remove space and get first character
         let char_guess: Option<char> = input.trim().chars().next();
         //store fully guessed word (initially all spaces) as a vector
-        let mut full_guess: Vec<char> = converted.clone();
         //Convert char_guess to a normal char and update value of full_guess with new characters from guess
         let guess: char = char_guess.unwrap_or(' ');
         full_guess = hangman_search(&word_chars, &mut full_guess, guess);
