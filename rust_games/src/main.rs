@@ -6,7 +6,7 @@ fn main() {
     // color_eyre::install()?;
     loop {
         //prompt user for game
-        println!("Games:\n1)Guess the Number\n2)Rock, Paper, Scissor");
+        println!("Games:\n1)Guess the Number\n2)Rock, Paper, Scissor\n3)Hangman");
         let mut response: String = String::new();
         io::stdin().read_line(&mut response).unwrap();
         let converted_reponse = response.trim();
@@ -15,6 +15,9 @@ fn main() {
             break;
         } else if converted_reponse == "2" {
             rock_paper_scissors();
+            break;
+        } else if converted_reponse == "3" {
+            hangman();
             break;
         } else {
             println!("Please enter a valid option (Ex. 1)");
@@ -130,11 +133,27 @@ fn hangman() {
     // Choose random word
     let hang_word = words[random.random_range(0..=words.len() - 1)];
     //convert the string to the correct length of underscores, store it as an array and print the contents of array
-
+    let converted = hangman_convert(hang_word);
+    println!("Real word: {}", hang_word);
+    println!(
+        "Hangman format: {}",
+        converted
+            .iter()
+            .map(|c| c.to_string())
+            .collect::<Vec<_>>()
+            .join(" ")
+    );
     // take letter as input; if letter is in the word find what index it is and change character at that index to that letter
     // check to make sure printed contents of array are the same as the word
 }
 
-fn hangman_convert(word: &str) {
-    let mut hangmanCharacters: Vec<&char> = Vec::new();
+//only does single words right now so no need to worry about spaces
+fn hangman_convert(word: &str) -> Vec<char> {
+    //declare vector of characters
+    let mut hang_chars: Vec<char> = Vec::new();
+    //create underscore for every letter of word
+    for _ in word.chars() {
+        hang_chars.push('_');
+    }
+    hang_chars
 }
