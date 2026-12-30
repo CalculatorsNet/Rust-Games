@@ -148,8 +148,9 @@ fn hangman() {
     );
     let mut full_guess: Vec<char> = converted.clone();
     let mut done = false;
+    let mut wrong = 0;
     loop {
-        println!("Make a letter guess");
+        println!("Make a letter guess (hint: wild cats)");
         let mut input = String::new();
         io::stdin().read_line(&mut input).unwrap();
         //remove space and get first character
@@ -157,20 +158,20 @@ fn hangman() {
         //store fully guessed word (initially all spaces) as a vector
         //Convert char_guess to a normal char and update value of full_guess with new characters from guess
         let guess: char = char_guess.unwrap_or(' ');
-        full_guess = hangman_search(&word_chars, &mut full_guess, guess);
+        let (found, mut full_guess) = hangman_search(&word_chars, &mut full_guess, guess);
+        let was_found: bool = found;
+        let total_chances = 5;
+        if !was_found {
+            //increase wrong guesses to remove life
+            wrong += 1;
+        }
         done = hang_over(&word_chars, &mut full_guess);
-        //print what has been guessed
-        println!(
-            "Current: {}",
-            full_guess
-                .iter()
-                .map(|c| c.to_string())
-                .collect::<Vec<_>>()
-                .join(" ")
-        );
+        hang_scoreboard(wrong, total_chances, &full_guess);
         if done {
             break;
-        };
+        } else if wrong > total_chances {
+            println!("You Lost! Guess better next time");
+        }
     }
 }
 
@@ -186,7 +187,7 @@ fn hangman_convert(word: &str) -> Vec<char> {
 }
 
 //Searches the word for the guess word and checks if the current guess has the characters
-fn hangman_search(word_chars: &[char], full_guess: &mut [char], guess: char) -> Vec<char> {
+fn hangman_search(word_chars: &[char], full_guess: &mut [char], guess: char) -> (bool, Vec<char>) {
     let mut found: bool = false;
     let mut index = vec![];
     //for loop must incriment by 2 for the full guess because it includes spaces
@@ -205,7 +206,7 @@ fn hangman_search(word_chars: &[char], full_guess: &mut [char], guess: char) -> 
             full_guess[index[j]] = guess;
         }
     }
-    full_guess.to_vec()
+    (found, full_guess.to_vec())
 }
 
 fn hang_over(word_chars: &[char], full_guess: &mut [char]) -> bool {
@@ -217,4 +218,19 @@ fn hang_over(word_chars: &[char], full_guess: &mut [char]) -> bool {
         }
     }
     done
+}
+
+//Must output lives and reduce the lives if wrong_guesses increases
+fn hang_scoreboard(wrong: i32, total_chances: i32, full_guess: &[char]) {
+    //print what has been guessed
+    println!(
+        "Guess so far: {}",
+        full_guess
+            .iter()
+            .map(|c| c.to_string())
+            .collect::<Vec<_>>()
+            .join(" ")
+    );
+    //lives left
+    //
 }
