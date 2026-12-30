@@ -148,7 +148,13 @@ fn hangman() {
     let mut input = String::new();
     io::stdin().read_line(&mut input).unwrap();
     //remove space and get first character
-    let guess: Option<char> = input.trim().chars().next();
+    let char_guess: Option<char> = input.trim().chars().next();
+    //store fully guessed word (initially all spaces)
+    let mut full_guess = converted
+        .iter()
+        .map(|c| c.to_string())
+        .collect::<Vec<_>>()
+        .join(" ");
     // take letter as input; if letter is in the word find what index it is and change character at that index to that letter
     // check to make sure printed contents of array are the same as the word
 }
@@ -162,4 +168,9 @@ fn hangman_convert(word: &str) -> Vec<char> {
         hang_chars.push('_');
     }
     hang_chars
+}
+
+//Searches the word for the guess word and checks if the current guess has the characters
+fn hangman_search(word: &str, full_guess: &str, guess: &char) {
+    //for loop must incriment by 2 for the full guess because it includes spaces
 }
