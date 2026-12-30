@@ -156,6 +156,7 @@ fn hangman() {
     //Convert char_guess to a normal char and update value of full_guess with new characters from guess
     let guess: char = char_guess.unwrap_or(' ');
     full_guess = hangman_search(&word_chars, &mut full_guess, guess);
+    done = hang_over(&word_chars, &mut full_guess);
 }
 
 //only does single words right now so no need to worry about spaces
@@ -190,4 +191,15 @@ fn hangman_search(word_chars: &[char], full_guess: &mut [char], guess: char) -> 
         }
     }
     full_guess.to_vec()
+}
+
+fn hang_over(word_chars: &[char], full_guess: &mut [char]) -> bool {
+    let mut done = true;
+    //check if all values are the same
+    for i in 0..word_chars.len() {
+        if word_chars[i] != full_guess[i] {
+            done = false;
+        }
+    }
+    done
 }
