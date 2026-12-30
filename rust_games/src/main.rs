@@ -169,13 +169,24 @@ fn hangman_convert(word: &str) -> Vec<char> {
 }
 
 //Searches the word for the guess word and checks if the current guess has the characters
-fn hangman_search(word_chars: &[char], full_guess: &mut [char], guess: char) {
+fn hangman_search(word_chars: &[char], full_guess: &mut [char], guess: char) -> Vec<char> {
     let mut found: bool = false;
+    let mut index = vec![];
     //for loop must incriment by 2 for the full guess because it includes spaces
     // for loop searches through word to see if it has the character guess
     for i in 0..word_chars.len() {
         if word_chars[i] == guess {
-            let found = true;
+            found = true;
+            //add the index of where the character was found
+            index.push(i);
         }
     }
+
+    if found {
+        //set all of the values in the full_guess array to have the value of the guessed character at the index it was found at
+        for j in 0..index.len() {
+            full_guess[index[j]] = guess;
+        }
+    }
+    full_guess.to_vec()
 }
