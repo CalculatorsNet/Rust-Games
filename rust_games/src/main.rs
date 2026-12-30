@@ -144,6 +144,11 @@ fn hangman() {
             .collect::<Vec<_>>()
             .join(" ")
     );
+    println!("Make a letter guess");
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).unwrap();
+    //remove space and get first character
+    let guess: Option<char> = input.trim().chars().next();
     // take letter as input; if letter is in the word find what index it is and change character at that index to that letter
     // check to make sure printed contents of array are the same as the word
 }
