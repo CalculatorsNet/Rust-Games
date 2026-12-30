@@ -124,9 +124,17 @@ fn rps_scoreboard(user_score: &str, bot_score: &str, outcome: &str) {
 //Hangman
 fn hangman() {
     //Create an array of random words
+    let words = vec!["tiger", "leopard", "panther", "lion", "puma", "cheetah"];
     //Initialize random number generator
+    let mut random = rand::rng();
     // Choose random word
+    let hang_word = words[random.random_range(0..=words.len() - 1)];
     //convert the string to the correct length of underscores, store it as an array and print the contents of array
+
     // take letter as input; if letter is in the word find what index it is and change character at that index to that letter
     // check to make sure printed contents of array are the same as the word
+}
+
+fn hangman_convert(word: &str) {
+    let mut hangmanCharacters: Vec<&char> = Vec::new();
 }
