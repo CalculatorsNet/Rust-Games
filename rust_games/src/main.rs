@@ -120,3 +120,13 @@ fn rps_scoreboard(user_score: &str, bot_score: &str, outcome: &str) {
     //line break to stop clutter
     println!("\n");
 }
+
+//Hangman
+fn hangman() {
+    //Create an array of random words
+    //Initialize random number generator
+    // Choose random word
+    //convert the string to the correct length of underscores, store it as an array and print the contents of array
+    // take letter as input; if letter is in the word find what index it is and change character at that index to that letter
+    // check to make sure printed contents of array are the same as the word
+}
