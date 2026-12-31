@@ -388,17 +388,52 @@ fn tic_check_board<const X_SIZE: usize, const Y_SIZE: usize>(
 fn tic_show_winner<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_SIZE]; Y_SIZE]) {
     let value_to_search = "x";
     //Count occurance of value
-    let mut count = 0;
-    //column search for x
+    let mut row_count = 0;
+    let mut column_count = 0;
+    let mut left_right_diag_count = 0;
+    let mut right_left_diag_count = 0;
     for x in 0..X_SIZE {
         for y in 0..Y_SIZE {
+            //searches row
             if board[x][y] == value_to_search {
-                count += 1;
+                row_count += 1;
+            }
+            //searches row
+            if board[y][x] == value_to_search {
+                column_count += 1;
+            }
+            //diagonal from left to right
+            // Must add y to x so that it moves down by step
+            // must check if x + y is less than the max x because then it will be index out of bounds
+            if x + y < X_SIZE {
+                if board[x + y][y] == value_to_search {
+                    left_right_diag_count += 1;
+                }
+            }
+            //diagonal right to left
+            // Must do check to see if  x and y are gratear than max
+            if x + y < X_SIZE {
+                if board[x + y][Y_SIZE - 1 - y] == value_to_search {
+                    right_left_diag_count += 1;
+                }
             }
         }
-        //Identified a column where it is all x or o
-        if count == 3 {
-            println!("You Win");
+        //NOTE: the board will always be a square so the equal part of expression does not matter
+
+        //Identified a full row
+        if row_count == X_SIZE {
+            break;
+        }
+        //found full column
+        if column_count == Y_SIZE {
+            break;
+        }
+        //found full left to right
+        if left_right_diag_count == X_SIZE {
+            break;
+        }
+
+        if right_left_diag_count == X_SIZE {
             break;
         }
     }
