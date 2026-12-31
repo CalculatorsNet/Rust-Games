@@ -384,3 +384,22 @@ fn tic_check_board<const X_SIZE: usize, const Y_SIZE: usize>(
     }
     no_more_moves
 }
+
+fn tic_show_winner<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_SIZE]; Y_SIZE]) {
+    let value_to_search = "x";
+    //Count occurance of value
+    let mut count = 0;
+    //column search for x
+    for x in 0..X_SIZE {
+        for y in 0..Y_SIZE {
+            if board[x][y] == value_to_search {
+                count += 1;
+            }
+        }
+        //Identified a column where it is all x or o
+        if count == 3 {
+            println!("You Win");
+            break;
+        }
+    }
+}
