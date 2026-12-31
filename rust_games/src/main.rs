@@ -302,8 +302,8 @@ fn tic_tac_toe() {
     //TESTING: Show board
     tic_show_board(&board);
     let mut game_over: bool = false;
-    let mut user_win: bool;
-    let mut bot_win: bool;
+    let mut user_win: bool = false;
+    let mut bot_win: bool = false;
     while !game_over {
         //Prompt user for move
         println!("Make a move (top left corner = 1,1)");
@@ -338,6 +338,14 @@ fn tic_tac_toe() {
     if game_over {
         println!("`  `   `   `   `   `   `   `   `   `");
         println!("Game Over: TIE");
+        println!("`  `   `   `   `   `   `   `   `   `");
+    } else if user_win {
+        println!("`  `   `   `   `   `   `   `   `   `");
+        println!("Game Over: YOU WON!");
+        println!("`  `   `   `   `   `   `   `   `   `");
+    } else if bot_win {
+        println!("`  `   `   `   `   `   `   `   `   `");
+        println!("Game Over: BOT WON");
         println!("`  `   `   `   `   `   `   `   `   `");
     }
 }
