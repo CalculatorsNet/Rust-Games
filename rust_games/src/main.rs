@@ -338,19 +338,39 @@ fn bot_move_tic<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_SIZE
     let mut random = rand::rng();
     // let mut found_empty = false;
     let mut coords: Vec<usize> = vec![];
+    let mut valid_move_found = false;
 
-    //Choose a random x and y until it finds one that is not an X or O
-    loop {
-        let mut x = random.random_range(0..=X_SIZE - 1);
-        let mut y = random.random_range(0..=Y_SIZE - 1);
+    //check if there are even any valid moves left
+    if !tic_check_board(board) {
+        //Choose a random x and y until it finds one that is not an X or O
+        while !valid_move_found {
+            let mut x = random.random_range(0..=X_SIZE - 1);
+            let mut y = random.random_range(0..=Y_SIZE - 1);
 
-        if board[x][y] == "-" {
-            // found_empty = true;
-            coords.push(x);
-            coords.push(y);
-            break;
+            //if valid move is found then add it
+            if board[x][y] == "-" {
+                // found_empty = true;
+                coords.push(x);
+                coords.push(y);
+                valid_move_found = true;
+            }
         }
     }
 
     coords;
+}
+
+//Checks if there are any remaining moves
+fn tic_check_board<const X_SIZE: usize, const Y_SIZE: usize>(
+    board: &[[&str; X_SIZE]; Y_SIZE],
+) -> bool {
+    let mut no_more_moves = true;
+    for i in 0..X_SIZE {
+        for j in 0..Y_SIZE {
+            if board[i][j] == "-" {
+                no_more_moves = false;
+            }
+        }
+    }
+    no_more_moves
 }
