@@ -325,15 +325,32 @@ fn tic_show_board<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_SI
 
 //Converts user input into a vector of size 2
 fn convert_to_tic(raw: &str) -> [usize; 2] {
+    //user input has a comma to separate so use that to separate the x and y
     let parts: Vec<&str> = raw.split(',').collect();
     let r = parts[0].trim().parse::<usize>().unwrap();
     let c = parts[1].trim().parse::<usize>().unwrap();
     [r, c]
 }
 
+//ISSUE: loops indefintely if there is no spot ont eh board that is empty
 //Bot choses a random move from the grid that is not taken already
 fn bot_move_tic<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_SIZE]; Y_SIZE]) {
     let mut random = rand::rng();
+    // let mut found_empty = false;
+    let mut coords: Vec<usize> = vec![];
+
     //Choose a random x and y until it finds one that is not an X or O
-    loop {}
+    loop {
+        let mut x = random.random_range(0..=X_SIZE - 1);
+        let mut y = random.random_range(0..=Y_SIZE - 1);
+
+        if board[x][y] == "-" {
+            // found_empty = true;
+            coords.push(x);
+            coords.push(y);
+            break;
+        }
+    }
+
+    coords;
 }
