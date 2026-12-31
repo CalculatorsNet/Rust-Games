@@ -407,7 +407,7 @@ fn tic_check_winner<const X_SIZE: usize, const Y_SIZE: usize>(
     let mut left_right_diag_count = 0;
     let mut right_left_diag_count = 0;
     let mut win = false;
-    for x in 0.. {
+    for x in 0..X_SIZE {
         for y in 0..Y_SIZE {
             //searches row
             if board[x][y] == value_to_search {
@@ -455,6 +455,11 @@ fn tic_check_winner<const X_SIZE: usize, const Y_SIZE: usize>(
             win = true;
             break;
         }
+        //reset values
+        row_count = 0;
+        column_count = 0;
+        right_left_diag_count = 0;
+        left_right_diag_count = 0;
     }
 
     win
