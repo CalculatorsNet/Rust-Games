@@ -308,7 +308,10 @@ fn tic_tac_toe() {
     let chosen_move = input.trim();
     let [row, col] = convert_to_tic(&chosen_move);
     board[row][col] = "X";
-    bot_move_tic(&board);
+    //returns the values
+    let bot_move: [usize; 2] = bot_move_tic(&board);
+    board[bot_move[0]][bot_move[1]] = "O";
+    tic_check_board(&board);
     // functrion that displays the board with spaces and gaps in between
     // input system with number to decide move as well as the symbol (x or o)
 }
@@ -336,14 +339,14 @@ fn convert_to_tic(raw: &str) -> [usize; 2] {
 //Bot choses a random move from the grid that is not taken already
 fn bot_move_tic<const X_SIZE: usize, const Y_SIZE: usize>(
     board: &[[&str; X_SIZE]; Y_SIZE],
-) -> Vec<usize> {
+) -> [usize; 2] {
     let mut random = rand::rng();
     // let mut found_empty = false;
-    let mut coords: Vec<usize> = vec![];
+    let mut coords: [usize; 2] = [0, 0];
     let mut valid_move_found = false;
 
     //check if there are even any valid moves left
-    if tic_check_board(board) {
+    if !tic_check_board(board) {
         //Choose a random x and y until it finds one that is not an X or O
         while !valid_move_found {
             let x = random.random_range(0..=X_SIZE - 1);
@@ -352,8 +355,7 @@ fn bot_move_tic<const X_SIZE: usize, const Y_SIZE: usize>(
             //if valid move is found then add it
             if board[x][y] == "-" {
                 // found_empty = true;
-                coords.push(x);
-                coords.push(y);
+                coords = [x, y];
                 valid_move_found = true;
             }
         }
