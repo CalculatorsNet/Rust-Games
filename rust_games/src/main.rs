@@ -334,8 +334,6 @@ fn tic_tac_toe() {
             }
         }
     }
-    //show the last move before win, lose, or tie
-    tic_show_board(&board);
 
     //Order matters because tie will always show up when the game is over if it is first
     if user_win {
@@ -351,6 +349,9 @@ fn tic_tac_toe() {
         println!("Game Over: TIE");
         println!("`  `   `   `   `   `   `   `   `   `");
     }
+
+    //show the last move before win, lose, or tie
+    tic_show_board(&board);
 }
 
 //Takes in board 2d vector and outputs the contents
