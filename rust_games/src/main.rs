@@ -307,5 +307,10 @@ fn tic_tac_toe() {
 
 //Takes in board 2d vector and outputs the contents
 fn tic_show_board<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_SIZE]; Y_SIZE]) {
-    //
+    for i in 0..X_SIZE {
+        for j in 0..Y_SIZE {
+            print!(" {} ", board[i][j]);
+        }
+        println!("");
+    }
 }
