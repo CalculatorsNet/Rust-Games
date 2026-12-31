@@ -312,7 +312,8 @@ fn tic_tac_toe() {
         let chosen_move = input.trim();
         let [row, col] = convert_to_tic(&chosen_move);
         if board[row][col] != "-" {
-            println!("That spot is not empty.");
+            tic_show_board(&board);
+            println!("THAT SPOT IS NOT EMPTY.");
         } else {
             board[row][col] = "X";
             //check if game over already after user move
