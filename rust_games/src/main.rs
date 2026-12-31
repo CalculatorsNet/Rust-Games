@@ -385,13 +385,18 @@ fn tic_check_board<const X_SIZE: usize, const Y_SIZE: usize>(
     no_more_moves
 }
 
-fn tic_show_winner<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_SIZE]; Y_SIZE]) {
-    let value_to_search = "x";
+//Checks who won based on the balue to search for
+fn tic_check_winner<const X_SIZE: usize, const Y_SIZE: usize>(
+    board: &[[&str; X_SIZE]; Y_SIZE],
+    value: &str,
+) -> bool {
+    let value_to_search = value;
     //Count occurance of value
     let mut row_count = 0;
     let mut column_count = 0;
     let mut left_right_diag_count = 0;
     let mut right_left_diag_count = 0;
+    let mut win = false;
     for x in 0..X_SIZE {
         for y in 0..Y_SIZE {
             //searches row
@@ -422,19 +427,25 @@ fn tic_show_winner<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_S
 
         //Identified a full row
         if row_count == X_SIZE {
+            win = true;
             break;
         }
         //found full column
         if column_count == Y_SIZE {
+            win = true;
             break;
         }
         //found full left to right
         if left_right_diag_count == X_SIZE {
+            win = true;
             break;
         }
 
         if right_left_diag_count == X_SIZE {
+            win = true;
             break;
         }
     }
+
+    win
 }
