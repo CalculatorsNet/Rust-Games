@@ -301,7 +301,7 @@ fn tic_tac_toe() {
     let mut board: [[&str; X_SIZE]; Y_SIZE] = [["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]];
     //TESTING: Show board
     tic_show_board(&board);
-    let mut game_over = tic_check_board(&board);
+    let mut game_over: bool = false;
     let mut user_win: bool;
     let mut bot_win: bool;
     while !game_over {
@@ -312,6 +312,12 @@ fn tic_tac_toe() {
         let chosen_move = input.trim();
         let [row, col] = convert_to_tic(&chosen_move);
         board[row][col] = "X";
+        //check if game over already after user move
+        // bot no longer needs to move
+        game_over = tic_check_board(&board);
+        if game_over {
+            break;
+        }
         //returns the values
         let bot_move: [usize; 2] = bot_move_tic(&board);
         board[bot_move[0]][bot_move[1]] = "O";
