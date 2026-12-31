@@ -144,12 +144,12 @@ fn rps_scoreboard(user_score: &str, bot_score: &str, outcome: &str) {
 fn hangman() {
     //Create an array of random words
     let words = vec![
-        "tiger cool",
-        "leopard cool",
-        "panther cool",
-        "lion cool",
-        "puma cool",
-        "cheetah cool",
+        "tigers are super cool",
+        "leopards are also cool",
+        "panthers can be black",
+        "lions like to lay down",
+        "puma is a sports brand",
+        "cheetahs are very fast",
     ];
     //Initialize random number generator
     let mut random = rand::rng();
