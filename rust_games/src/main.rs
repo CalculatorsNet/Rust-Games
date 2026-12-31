@@ -13,7 +13,7 @@ fn main() {
     //
     loop {
         //prompt user for game
-        println!("Games:\n1)Guess the Number\n2)Rock, Paper, Scissor\n3)Hangman");
+        println!("Games:\n1)Guess the Number\n2)Rock, Paper, Scissor\n3)Hangman\n4)Tic Tac Toe");
         let mut response: String = String::new();
         io::stdin().read_line(&mut response).unwrap();
         let converted_reponse = response.trim();
@@ -29,6 +29,9 @@ fn main() {
         } else if converted_reponse == "3" {
             hangman();
             println!("\n");
+            break;
+        } else if converted_reponse == "4" {
+            tic_tac_toe();
             break;
         } else {
             println!("Please enter a valid option (Ex. 1)");
