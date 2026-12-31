@@ -273,5 +273,10 @@ fn hang_scoreboard(
             .join(" ")
     );
     //lives left
-    //
+    print!("Lives left ");
+    for i in 0..(total_chances - wrong) {
+        print!(" * ");
+    }
+    //Line break
+    println!("\n");
 }
