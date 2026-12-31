@@ -302,7 +302,8 @@ fn tic_tac_toe() {
     //TESTING: Show board
     tic_show_board(&board);
     let mut game_over = tic_check_board(&board);
-
+    let mut user_win: bool;
+    let mut bot_win: bool;
     while !game_over {
         //Prompt user for move
         println!("Make a move (top left corner = 1,1)");
@@ -316,10 +317,13 @@ fn tic_tac_toe() {
         board[bot_move[0]][bot_move[1]] = "O";
         tic_show_board(&board);
         game_over = tic_check_board(&board);
-    }
+        user_win = tic_check_winner(&board, "X");
+        bot_win = tic_check_winner(&board, "O");
 
-    // functrion that displays the board with spaces and gaps in between
-    // input system with number to decide move as well as the symbol (x or o)
+        if user_win || bot_win {
+            break;
+        }
+    }
 }
 
 //Takes in board 2d vector and outputs the contents
