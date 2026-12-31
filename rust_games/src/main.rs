@@ -293,3 +293,10 @@ fn hang_scoreboard(
     //Line break
     println!("\n");
 }
+
+fn tic_tac_toe() {
+    //Create a 2d vector with x and y
+    // functrion that displays the board with spaces and gaps in between
+    // input system with number to decide move as well as the symbol (x or o)
+    //
+}
