@@ -15,12 +15,16 @@ fn main() {
         let converted_reponse = response.trim();
         if converted_reponse == "1" {
             number_guess();
+            //line break
+            println!("\n");
             break;
         } else if converted_reponse == "2" {
             rock_paper_scissors();
+            println!("\n");
             break;
         } else if converted_reponse == "3" {
             hangman();
+            println!("\n");
             break;
         } else {
             println!("Please enter a valid option (Ex. 1)");
@@ -31,11 +35,11 @@ fn main() {
 fn number_guess() {
     //Creates a random number every time
     let mut random = rand::rng();
-    //Positive number
-    let target: u32 = random.random_range(1..=10);
+    //Positive number 1-100
+    let target: u32 = random.random_range(1..=100);
     println!("Number Guess!");
     loop {
-        println!("Pick a number from 1 to 10");
+        println!("Pick a number from 1 to 100");
         let mut guess = String::new();
         //reads the actual stirng that was written and assigns it to guess
         io::stdin().read_line(&mut guess).unwrap();
@@ -46,10 +50,12 @@ fn number_guess() {
             println!("Great job you got it!");
             break;
         } else if target > converted_guess {
-            println!("Higher");
+            println!("Hint: Higher");
         } else if target < converted_guess {
-            println!("Lower");
+            println!("Hint: Lower");
         }
+        //line break
+        println!("\n");
     }
 }
 
@@ -119,9 +125,9 @@ fn rock_paper_scissors() {
 fn rps_scoreboard(user_score: &str, bot_score: &str, outcome: &str) {
     //Built in function to handle spacing; calculated with inner width - prefix length
     println!("`  `   `   `   `   `   `   `   `   `");
-    println!("`  You: {:<19}                      `", user_score);
-    println!("`  Bot: {:<19}                       `", bot_score);
-    println!("`  Outcome: {:<15}             `", outcome);
+    println!("`  You: {}", user_score);
+    println!("`  Bot: {}", bot_score);
+    println!("`  Outcome: {}", outcome);
     println!("`  `   `   `   `   `   `   `   `   `");
     //line break to stop clutter
     println!("\n");
