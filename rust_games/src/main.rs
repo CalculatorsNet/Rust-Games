@@ -301,6 +301,14 @@ fn tic_tac_toe() {
     let mut board: [[&str; X_SIZE]; Y_SIZE] = [["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]];
     //TESTING: Show board
     tic_show_board(&board);
+    //Prompt user for move
+    println!("Make a move (top left corner = 1,1)");
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).unwrap();
+    let chosen_move = input.trim();
+    let [row, col] = convert_to_tic(&chosen_move);
+    board[row][col] = "X";
+    bot_move(&board);
     // functrion that displays the board with spaces and gaps in between
     // input system with number to decide move as well as the symbol (x or o)
 }
@@ -313,4 +321,19 @@ fn tic_show_board<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_SI
         }
         println!("");
     }
+}
+
+//Converts user input into a vector of size 2
+fn convert_to_tic(raw: &str) -> [usize; 2] {
+    let parts: Vec<&str> = raw.split(',').collect();
+    let r = parts[0].trim().parse::<usize>().unwrap();
+    let c = parts[1].trim().parse::<usize>().unwrap();
+    [r, c]
+}
+
+//Bot choses a random move from the grid that is not taken already
+fn bot_move_tic<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_SIZE]; Y_SIZE]) {
+    let mut random = rand::rng();
+    //Choose a random x and y until it finds one that is not an X or O
+    loop {}
 }
