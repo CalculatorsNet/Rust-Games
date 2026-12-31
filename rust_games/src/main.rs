@@ -319,6 +319,7 @@ fn tic_tac_toe() {
             //check if game over already after user move
             // bot no longer needs to move
             game_over = tic_check_board(&board);
+            user_win = tic_check_winner(&board, "X");
             if game_over {
                 break;
             }
