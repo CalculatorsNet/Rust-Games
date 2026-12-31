@@ -324,6 +324,12 @@ fn tic_tac_toe() {
             break;
         }
     }
+
+    if game_over {
+        println!("`  `   `   `   `   `   `   `   `   `");
+        println!("Game Over: TIE");
+        println!("`  `   `   `   `   `   `   `   `   `");
+    }
 }
 
 //Takes in board 2d vector and outputs the contents
@@ -401,28 +407,28 @@ fn tic_check_winner<const X_SIZE: usize, const Y_SIZE: usize>(
     let mut left_right_diag_count = 0;
     let mut right_left_diag_count = 0;
     let mut win = false;
-    for x in 0..X_SIZE {
+    for x in 0.. {
         for y in 0..Y_SIZE {
             //searches row
             if board[x][y] == value_to_search {
                 row_count += 1;
             }
-            //searches row
+            //searches column
             if board[y][x] == value_to_search {
                 column_count += 1;
             }
             //diagonal from left to right
             // Must add y to x so that it moves down by step
             // must check if x + y is less than the max x because then it will be index out of bounds
-            if x + y < X_SIZE {
-                if board[x + y][y] == value_to_search {
+            if x + y < X_SIZE && x == 0 {
+                if board[0 + y][y] == value_to_search {
                     left_right_diag_count += 1;
                 }
             }
             //diagonal right to left
             // Must do check to see if  x and y are gratear than max
             if x + y < X_SIZE {
-                if board[x + y][Y_SIZE - 1 - y] == value_to_search {
+                if board[0 + y][Y_SIZE - 1 - y] == value_to_search {
                     right_left_diag_count += 1;
                 }
             }
