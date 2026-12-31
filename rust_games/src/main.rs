@@ -311,23 +311,27 @@ fn tic_tac_toe() {
         io::stdin().read_line(&mut input).unwrap();
         let chosen_move = input.trim();
         let [row, col] = convert_to_tic(&chosen_move);
-        board[row][col] = "X";
-        //check if game over already after user move
-        // bot no longer needs to move
-        game_over = tic_check_board(&board);
-        if game_over {
-            break;
-        }
-        //returns the values
-        let bot_move: [usize; 2] = bot_move_tic(&board);
-        board[bot_move[0]][bot_move[1]] = "O";
-        tic_show_board(&board);
-        game_over = tic_check_board(&board);
-        user_win = tic_check_winner(&board, "X");
-        bot_win = tic_check_winner(&board, "O");
+        if board[row][col] != "-" {
+            println!("That spot is not empty.");
+        } else {
+            board[row][col] = "X";
+            //check if game over already after user move
+            // bot no longer needs to move
+            game_over = tic_check_board(&board);
+            if game_over {
+                break;
+            }
+            //returns the values
+            let bot_move: [usize; 2] = bot_move_tic(&board);
+            board[bot_move[0]][bot_move[1]] = "O";
+            tic_show_board(&board);
+            game_over = tic_check_board(&board);
+            user_win = tic_check_winner(&board, "X");
+            bot_win = tic_check_winner(&board, "O");
 
-        if user_win || bot_win {
-            break;
+            if user_win || bot_win {
+                break;
+            }
         }
     }
 
