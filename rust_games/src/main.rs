@@ -295,8 +295,17 @@ fn hang_scoreboard(
 }
 
 fn tic_tac_toe() {
-    //Create a 2d vector with x and y
+    const X_SIZE: usize = 3;
+    const Y_SIZE: usize = 3;
+    //Create a fixed-size 2d vector with x and y
+    let mut board: [[&str; X_SIZE]; Y_SIZE] = [["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]];
+    //TESTING: Show board
+    tic_show_board(&board);
     // functrion that displays the board with spaces and gaps in between
     // input system with number to decide move as well as the symbol (x or o)
+}
+
+//Takes in board 2d vector and outputs the contents
+fn tic_show_board<const X_SIZE: usize, const Y_SIZE: usize>(board: &[[&str; X_SIZE]; Y_SIZE]) {
     //
 }
