@@ -217,8 +217,13 @@ fn hangman_convert(word: &str) -> Vec<char> {
     //declare vector of characters
     let mut hang_chars: Vec<char> = Vec::new();
     //create underscore for every letter of word
-    for _ in word.chars() {
-        hang_chars.push('_');
+    for i in 0..word.chars().count() {
+        let ch = word.chars().nth(i).unwrap();
+        if ch != ' ' {
+            hang_chars.push('_');
+        } else {
+            hang_chars.push(' ');
+        }
     }
     hang_chars
 }
