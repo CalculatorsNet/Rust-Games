@@ -1,12 +1,16 @@
 // use color_eyre::eyre::Result;
+use crossterm::event::{self, Event, KeyCode, KeyEventKind};
 use rand::RngExt;
-use std::{
-    io::{self, ErrorKind::AlreadyExists},
-    vec,
+use ratatui::{
+    layout::{Constraint, Direction, Layout},
+    widgets::{Block, Borders, Paragraph},
 };
+use std::io;
+
 fn main() {
     //Initialization
     // color_eyre::install()?;
+    //
     loop {
         //prompt user for game
         println!("Games:\n1)Guess the Number\n2)Rock, Paper, Scissor\n3)Hangman");
