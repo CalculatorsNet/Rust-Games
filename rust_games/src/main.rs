@@ -334,18 +334,21 @@ fn tic_tac_toe() {
             }
         }
     }
+    //show the last move before win, lose, or tie
+    tic_show_board(&board);
 
-    if game_over {
-        println!("`  `   `   `   `   `   `   `   `   `");
-        println!("Game Over: TIE");
-        println!("`  `   `   `   `   `   `   `   `   `");
-    } else if user_win {
+    //Order matters because tie will always show up when the game is over if it is first
+    if user_win {
         println!("`  `   `   `   `   `   `   `   `   `");
         println!("Game Over: YOU WON!");
         println!("`  `   `   `   `   `   `   `   `   `");
     } else if bot_win {
         println!("`  `   `   `   `   `   `   `   `   `");
         println!("Game Over: BOT WON");
+        println!("`  `   `   `   `   `   `   `   `   `");
+    } else if game_over {
+        println!("`  `   `   `   `   `   `   `   `   `");
+        println!("Game Over: TIE");
         println!("`  `   `   `   `   `   `   `   `   `");
     }
 }
