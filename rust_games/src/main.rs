@@ -19,16 +19,12 @@ fn main() {
         let converted_reponse = response.trim();
         if converted_reponse == "1" {
             number_guess();
-            //line break
-            println!("\n");
             break;
         } else if converted_reponse == "2" {
             rock_paper_scissors();
-            println!("\n");
             break;
         } else if converted_reponse == "3" {
             hangman();
-            println!("\n");
             break;
         } else if converted_reponse == "4" {
             tic_tac_toe();
@@ -40,6 +36,8 @@ fn main() {
 }
 
 fn number_guess() {
+    //line break
+    println!("");
     //Creates a random number every time
     let mut random = rand::rng();
     //Positive number 1-100
@@ -68,6 +66,8 @@ fn number_guess() {
 
 //Note to self: Use match and enum later
 fn rock_paper_scissors() {
+    //line break
+    println!("");
     println!("Rock Paper Scissors");
     // choose a random action
     let actions = vec!["rock", "paper", "scissor"];
@@ -142,6 +142,8 @@ fn rps_scoreboard(user_score: &str, bot_score: &str, outcome: &str) {
 
 //Hangman
 fn hangman() {
+    //line break
+    println!("");
     //Create an array of random words
     let words = vec![
         "tigers are super cool",
@@ -314,6 +316,8 @@ fn hang_scoreboard(
 }
 
 fn tic_tac_toe() {
+    //line break
+    println!("");
     const X_SIZE: usize = 3;
     const Y_SIZE: usize = 3;
     //Create a fixed-size 2d vector with x and y
