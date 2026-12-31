@@ -1,6 +1,9 @@
 // use color_eyre::eyre::Result;
 use rand::RngExt;
-use std::{io, vec};
+use std::{
+    io::{self, ErrorKind::AlreadyExists},
+    vec,
+};
 fn main() {
     //Initialization
     // color_eyre::install()?;
@@ -149,6 +152,8 @@ fn hangman() {
     let mut full_guess: Vec<char> = converted.clone();
     let mut done = false;
     let mut wrong = 0;
+    //stores all of the guessed letters
+    let mut incorrect_letters_guessed: Vec<char> = Vec::new();
     loop {
         println!("Make a letter guess (hint: wild cats)");
         let mut input = String::new();
@@ -166,7 +171,18 @@ fn hangman() {
             wrong += 1;
         }
         done = hang_over(&word_chars, &mut full_guess);
-        hang_scoreboard(wrong, total_chances, &full_guess);
+        //only add to letters guessed if letter guessed is new and not part of the word
+        if !hang_check_letters_guessed(&incorrect_letters_guessed, guess) && !was_found {
+            //add guess character to list if not already there
+            incorrect_letters_guessed.push(guess);
+        }
+        //Creates scoreboard
+        hang_scoreboard(
+            wrong,
+            total_chances,
+            &full_guess,
+            &incorrect_letters_guessed,
+        );
         if done {
             break;
         } else if wrong > total_chances {
@@ -221,12 +237,36 @@ fn hang_over(word_chars: &[char], full_guess: &mut [char]) -> bool {
     done
 }
 
+//Checks which letters have been checked and returns bool if the current letter has already been guessed
+// If it has not then it will return true and will be added to incorrect_letters_guessed vector
+fn hang_check_letters_guessed(incorrect_letters_guessed: &[char], guess: char) -> bool {
+    let mut already_there = false;
+    for i in 0..incorrect_letters_guessed.len() {
+        if incorrect_letters_guessed[i] == guess {
+            already_there = true;
+        }
+    }
+    already_there
+}
 //Must output lives and reduce the lives if wrong_guesses increases
-fn hang_scoreboard(wrong: i32, total_chances: i32, full_guess: &[char]) {
+fn hang_scoreboard(
+    wrong: i32,
+    total_chances: i32,
+    full_guess: &[char],
+    incorrect_letters_guessed: &[char],
+) {
     //print what has been guessed
     println!(
         "Guess so far: {}",
         full_guess
+            .iter()
+            .map(|c| c.to_string())
+            .collect::<Vec<_>>()
+            .join(" ")
+    );
+    println!(
+        "Letters guessed {}",
+        incorrect_letters_guessed
             .iter()
             .map(|c| c.to_string())
             .collect::<Vec<_>>()
