@@ -301,17 +301,23 @@ fn tic_tac_toe() {
     let mut board: [[&str; X_SIZE]; Y_SIZE] = [["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]];
     //TESTING: Show board
     tic_show_board(&board);
-    //Prompt user for move
-    println!("Make a move (top left corner = 1,1)");
-    let mut input = String::new();
-    io::stdin().read_line(&mut input).unwrap();
-    let chosen_move = input.trim();
-    let [row, col] = convert_to_tic(&chosen_move);
-    board[row][col] = "X";
-    //returns the values
-    let bot_move: [usize; 2] = bot_move_tic(&board);
-    board[bot_move[0]][bot_move[1]] = "O";
-    tic_check_board(&board);
+    let mut game_over = tic_check_board(&board);
+
+    while !game_over {
+        //Prompt user for move
+        println!("Make a move (top left corner = 1,1)");
+        let mut input = String::new();
+        io::stdin().read_line(&mut input).unwrap();
+        let chosen_move = input.trim();
+        let [row, col] = convert_to_tic(&chosen_move);
+        board[row][col] = "X";
+        //returns the values
+        let bot_move: [usize; 2] = bot_move_tic(&board);
+        board[bot_move[0]][bot_move[1]] = "O";
+        tic_show_board(&board);
+        game_over = tic_check_board(&board);
+    }
+
     // functrion that displays the board with spaces and gaps in between
     // input system with number to decide move as well as the symbol (x or o)
 }
@@ -332,7 +338,8 @@ fn convert_to_tic(raw: &str) -> [usize; 2] {
     let parts: Vec<&str> = raw.split(',').collect();
     let r = parts[0].trim().parse::<usize>().unwrap();
     let c = parts[1].trim().parse::<usize>().unwrap();
-    [r, c]
+    //arrays start at 0 but told user to start at 1 so must adjust
+    [r - 1, c - 1]
 }
 
 //ISSUE: loops indefintely if there is no spot ont eh board that is empty
