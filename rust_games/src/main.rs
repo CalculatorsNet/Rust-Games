@@ -178,6 +178,13 @@ fn hangman() {
         let guess: char = char_guess.unwrap_or(' ');
         let (found, mut full_guess) = hangman_search(&word_chars, &mut full_guess, guess);
         let was_found: bool = found;
+        //check if the wrong character is already inside of the incorrect gues slsit
+        for i in 0..incorrect_letters_guessed.len() {
+            if incorrect_letters_guessed[i] == guess {
+                //will already increase by 1 later so subtract one to make net difference of wrong = 0 (no penalty for guessing same wrong multiple times)
+                wrong -= 1;
+            }
+        }
         let total_chances = 5;
         if !was_found {
             //increase wrong guesses to remove life
