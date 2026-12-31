@@ -308,7 +308,7 @@ fn tic_tac_toe() {
     let chosen_move = input.trim();
     let [row, col] = convert_to_tic(&chosen_move);
     board[row][col] = "X";
-    bot_move(&board);
+    bot_move_tic(&board);
     // functrion that displays the board with spaces and gaps in between
     // input system with number to decide move as well as the symbol (x or o)
 }
