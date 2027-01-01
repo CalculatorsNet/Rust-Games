@@ -28,10 +28,8 @@ The biggest challenge for me were the data types in Rust and having to declare m
 
 In the end, my favorite game is hangman because all of the time that I spent actually paid off.
 ## Installation
-```markdown
 1. Go to releases on the right panel
 2. Under Assets download  **"linux_rust_games"** if you are using Linux or **"windows_rust_games.exe"** if you are on Windows
-```
 ## Run it
 ### Linux
 ```bash
@@ -41,7 +39,7 @@ chmod +x linux_rust_games
 ```
 ### Windows
 ```markdown
-2.  1. Open file explorer
+1. Open file explorer
 2. Go to Downloads
 3. Double click 
 ```
