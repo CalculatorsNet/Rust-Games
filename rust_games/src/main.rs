@@ -175,7 +175,6 @@ fn hangman() {
     let word_chars: Vec<char> = hang_word.chars().collect();
     //convert the string to the correct length of underscores, store it as an array and print the contents of array
     let converted = hangman_convert(hang_word);
-    println!("Real word: {}", hang_word);
     println!(
         "Hangman format: {}",
         //Loops through all, converts into string, turns them into vectors then a string
