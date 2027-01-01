@@ -1,10 +1,10 @@
 // use color_eyre::eyre::Result;
-use crossterm::event::{self, Event, KeyCode, KeyEventKind};
+// use crossterm::event::{self, Event, KeyCode, KeyEventKind};
 use rand::RngExt;
-use ratatui::{
-    layout::{Constraint, Direction, Layout},
-    widgets::{Block, Borders, Paragraph},
-};
+// use ratatui::{
+//     layout::{Constraint, Direction, Layout},
+//     widgets::{Block, Borders, Paragraph},
+// };
 use std::io;
 
 fn main() {
@@ -17,23 +17,30 @@ fn game_menu() {
     loop {
         //prompt user for game
         println!(
-            "Games:\n\n1) Guess the Number\n2) Rock, Paper, Scissor\n3) Hangman\n4) Tic Tac Toe"
+            "Games:\n(q for quit)\n\n1) Guess the Number\n2) Rock, Paper, Scissor\n3) Hangman\n4) Tic Tac Toe"
         );
         let mut response: String = String::new();
         io::stdin().read_line(&mut response).unwrap();
         let converted_reponse = response.trim();
         if converted_reponse == "1" {
+            //Clears console
+            print!("\x1B[2J\x1B[1;1H");
             number_guess();
             break;
         } else if converted_reponse == "2" {
+            print!("\x1B[2J\x1B[1;1H");
             rock_paper_scissors();
             break;
         } else if converted_reponse == "3" {
+            print!("\x1B[2J\x1B[1;1H");
             hangman();
             break;
         } else if converted_reponse == "4" {
+            print!("\x1B[2J\x1B[1;1H");
             tic_tac_toe();
             break;
+        } else if converted_reponse == "q" {
+            std::process::exit(0);
         } else {
             println!("Please enter a valid option (Ex. 1)");
         }
@@ -179,7 +186,7 @@ fn hangman() {
             .join(" ")
     );
     let mut full_guess: Vec<char> = converted.clone();
-    let mut done = false;
+    let mut done: bool;
     let mut wrong = 0;
     //stores all of the guessed letters
     let mut incorrect_letters_guessed: Vec<char> = Vec::new();
@@ -223,6 +230,7 @@ fn hangman() {
             break;
         } else if wrong > total_chances {
             println!("You Lost! Guess better next time");
+            println!("THE PHRASE WAS {}", hang_word);
             break;
         }
     }
@@ -316,7 +324,7 @@ fn hang_scoreboard(
     );
     //lives left
     print!("Lives left ");
-    for i in 0..(total_chances - wrong) {
+    for _i in 0..(total_chances - wrong) {
         print!(" * ");
     }
     //Line break
