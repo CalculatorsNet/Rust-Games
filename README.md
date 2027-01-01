@@ -29,8 +29,15 @@ The biggest challenge for me were the data types in Rust and having to declare m
 In the end, my favorite game is hangman because all of the time that I spent actually paid off.
 
 ## Installation
-It's really simple and requires no setup.
-Here are the steps:
 1. Go to releases on the right panel
 2. Under Assets download  **"linux_rust_games"** if you are using Linux or **"windows_rust_games.exe"** if you are on Windows
-3. When the download is complete double click and it should work
+## Run it
+### Linux
+cd ~/Downloads/
+chmod +x linux_rust_games
+./linux_rust_games
+### Windows
+1. Open file explorer
+2. Go to Downloads
+3. Double click 
+**Disclaimer**: The file is currently unsigned and gets flagged by Windows Defender, but an appeal has been requested.
