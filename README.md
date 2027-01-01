@@ -26,4 +26,4 @@ This was my first ever Rust project so some of the games ~~might seem~~ are basi
 
 The biggest challenge for me were the data types in Rust and having to declare mutability for every variable. I really liked the error messages though since they were pretty descriptive.
 
-In the end, my favorite game is hangman because all of the time that I put developing it actually paid off with a fully working result.
+In the end, my favorite game is hangman because all of the time that I spent actually paid off.
