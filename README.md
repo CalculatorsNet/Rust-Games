@@ -27,17 +27,22 @@ This was my first ever Rust project so some of the games ~~might seem~~ are basi
 The biggest challenge for me were the data types in Rust and having to declare mutability for every variable. I really liked the error messages though since they were pretty descriptive.
 
 In the end, my favorite game is hangman because all of the time that I spent actually paid off.
-
 ## Installation
-'''1. Go to releases on the right panel
-2. Under Assets download  **"linux_rust_games"** if you are using Linux or **"windows_rust_games.exe"** if you are on Windows'''
+```markdown
+1. Go to releases on the right panel
+2. Under Assets download  **"linux_rust_games"** if you are using Linux or **"windows_rust_games.exe"** if you are on Windows
+```
 ## Run it
 ### Linux
-'''cd ~/Downloads/
+```bash
+cd ~/Downloads/
 chmod +x linux_rust_games
-./linux_rust_games'''
+./linux_rust_games
+```
 ### Windows
-'''1. Open file explorer
+```markdown
+2.  1. Open file explorer
 2. Go to Downloads
-3. Double click '''
+3. Double click 
+```
 **Disclaimer**: The file is currently unsigned and gets flagged by Windows Defender, but an appeal has been requested.
