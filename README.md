@@ -1,5 +1,5 @@
 # Rust Games
- ![landing image](http://github.com/CalculatorsNet/Rust-Games/blob/main/images/landing.png)
+ ![landing image](https://github.com/CalculatorsNet/Rust-Games/blob/main/images/landing.png)
 ## Overview
 Want a break after a long coding session? This repo has a couple games that can be played in your terminal!
 ## Games
@@ -27,3 +27,10 @@ This was my first ever Rust project so some of the games ~~might seem~~ are basi
 The biggest challenge for me were the data types in Rust and having to declare mutability for every variable. I really liked the error messages though since they were pretty descriptive.
 
 In the end, my favorite game is hangman because all of the time that I spent actually paid off.
+
+## Installation
+It's really simple and requires no setup.
+Here are the steps:
+1. Go to releases on the right panel
+2. Under Assets download  **"linux_rust_games"** if you are using Linux or **"windows_rust_games.exe"** if you are on Windows
+3. When the download is complete double click and it should work
