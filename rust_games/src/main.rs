@@ -326,16 +326,10 @@ fn hang_scoreboard(
 fn tic_tac_toe() {
     //line break
     println!("");
-    const X_SIZE: usize = 5;
-    const Y_SIZE: usize = 5;
+    const X_SIZE: usize = 3;
+    const Y_SIZE: usize = 3;
     //Create a fixed-size 2d vector with x and y
-    let mut board: [[&str; X_SIZE]; Y_SIZE] = [
-        ["-", "-", "-", "-", "-"],
-        ["-", "-", "-", "-", "-"],
-        ["-", "-", "-", "-", "-"],
-        ["-", "-", "-", "-", "-"],
-        ["-", "-", "-", "-", "-"],
-    ];
+    let mut board: [[&str; X_SIZE]; Y_SIZE] = [["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]];
     //TESTING: Show board
     tic_show_board(&board);
     let mut game_over: bool = false;
