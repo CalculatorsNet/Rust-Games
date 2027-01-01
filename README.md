@@ -2,3 +2,21 @@
  ![landing image](http://github.com/CalculatorsNet/Rust-Games/blob/main/images/landing.png)
 ## Overview
 Want a break after a long coding session? This repo has a couple games that can be played in your terminal!
+## Games
+### Guess the Number
+![guess the number image](https://github.com/CalculatorsNet/Rust-Games/blob/main/images/number_guess.png)
+- You must guess a number between 1 and 100
+- Hints are given to know if the number is higher or lower than your guess
+### Rock, Paper, Scissors
+![rock paper scissors image](https://github.com/CalculatorsNet/Rust-Games/blob/main/images/rock_paper_scissor.png)
+- Input rock,paper, or scissor and the bot will choose a random move
+### Tic-Tac-Toe
+![tic tac toe image](https://github.com/CalculatorsNet/Rust-Games/blob/main/images/tic_tac_toe.png)
+- 3x3 grid where you compete against a **really** bad bot
+- Index starts at 1 not 0 (just to troll devs 🙃)
+- **IMPORTANT**: Coordinates must be separated by a comma
+### Hangman
+![hangman image](https://github.com/CalculatorsNet/Rust-Games/blob/main/images/hangman.png)
+- A random phrase is chosen and your job is to guess what it is
+- Currently only 1 theme (wild cats)
+- You have 5 lives; for safety reasons, no man will be hanged if you don't guess the phrase correctly
