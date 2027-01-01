@@ -20,3 +20,10 @@ Want a break after a long coding session? This repo has a couple games that can 
 - A random phrase is chosen and your job is to guess what it is
 - Currently only 1 theme (wild cats)
 - You have 5 lives; for safety reasons, no man will be hanged if you don't guess the phrase correctly
+
+## Struggles 
+This was my first ever Rust project so some of the games ~~might seem~~ are basic. I had another project in mind that was more complex, but I realized imediately that I was getting ahead of myself.
+
+The biggest challenge for me were the data types in Rust and having to declare mutability for every variable. I really liked the error messages though since they were pretty descriptive.
+
+In the end, my favorite game is hangman because all of the time that I put developing it actually paid off with a fully working result.
