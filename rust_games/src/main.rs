@@ -13,9 +13,12 @@ fn main() {
     game_menu();
 }
 fn game_menu() {
+    println!("");
     loop {
         //prompt user for game
-        println!("Games:\n1)Guess the Number\n2)Rock, Paper, Scissor\n3)Hangman\n4)Tic Tac Toe");
+        println!(
+            "Games:\n\n1) Guess the Number\n2) Rock, Paper, Scissor\n3) Hangman\n4) Tic Tac Toe"
+        );
         let mut response: String = String::new();
         io::stdin().read_line(&mut response).unwrap();
         let converted_reponse = response.trim();
@@ -64,6 +67,7 @@ fn number_guess() {
         //line break
         println!("\n");
     }
+    game_menu();
 }
 
 //Note to self: Use match and enum later
@@ -128,6 +132,7 @@ fn rock_paper_scissors() {
             println!("Please Enter a valid move");
         }
     }
+    game_menu();
 }
 
 // takes in the user and bot actions + outocme and cleanlyu formats them as print statement
@@ -221,6 +226,7 @@ fn hangman() {
             break;
         }
     }
+    game_menu();
 }
 
 //only does single words right now so no need to worry about spaces
@@ -379,6 +385,7 @@ fn tic_tac_toe() {
 
     //show the last move before win, lose, or tie
     tic_show_board(&board);
+    game_menu();
 }
 
 //Takes in board 2d vector and outputs the contents
