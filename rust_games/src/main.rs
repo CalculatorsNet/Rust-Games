@@ -10,7 +10,9 @@ use std::io;
 fn main() {
     //Initialization
     // color_eyre::install()?;
-    //
+    game_menu();
+}
+fn game_menu() {
     loop {
         //prompt user for game
         println!("Games:\n1)Guess the Number\n2)Rock, Paper, Scissor\n3)Hangman\n4)Tic Tac Toe");
