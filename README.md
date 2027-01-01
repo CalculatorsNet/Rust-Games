@@ -44,3 +44,6 @@ chmod +x linux_rust_games
 3. Double click 
 ```
 **Disclaimer**: The file is currently unsigned and gets flagged by Windows Defender, but an appeal has been requested.
+
+## License
+See license attached [here](https://github.com/CalculatorsNet/Rust-Games/blob/main/LICENSE)
